@@ -1,0 +1,2 @@
+const base='https://zeievusaobzbqnpofhfh.supabase.co/storage/v1/object/public/portfolio/';
+export function photoUrl(path:string){if(path.startsWith('/images/')&&!path.includes('..'))return path;if(/^portfolio\/[a-f0-9-]+\.webp$/.test(path))return base+path.slice(10);return null}
