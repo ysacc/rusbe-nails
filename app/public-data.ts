@@ -1,0 +1,5 @@
+import {services as original} from './catalog';
+const url=process.env.NEXT_PUBLIC_SUPABASE_URL;const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+export type Service=[string,number,string,number];export type Promotion={id:string;title:string;description:string;price:number|null};
+async function read<T>(query:string):Promise<T>{if(!url||!key)throw Error('Missing configuration');const r=await fetch(url+'/rest/v1/'+query,{headers:{apikey:key},cache:'no-store'});if(!r.ok)throw Error('Catalog unavailable');return r.json()}
+export async function publicData(){try{const [s,p]=await Promise.all([read<{name:string;price:number;description:string;sort_order:number}[]>('services?select=name,price,description,sort_order&active=eq.true&order=sort_order.asc,name.asc'),read<Promotion[]>('promotions?select=id,title,description,price&active=eq.true')]);return {services:s.map((x):Service=>{const old=original.find(v=>v[0]===x.name);return [x.name,Number(x.price),x.description||old?.[2]||'',old?.[3]??0]}),promotions:p,unavailable:false}}catch{return {services:[] as Service[],promotions:[] as Promotion[],unavailable:true}}}
