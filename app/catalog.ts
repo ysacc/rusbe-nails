@@ -17,13 +17,14 @@ export const photos=[
 ['2.14.01 PM (2)','Lavanda suave','Natural']
 ].map(([file,title,category])=>({src:image(file),title,category}));
 export const services=[
-['Gel Polish',20,'Color y brillo para tus uñas.',2],
-['Reforzamiento (Rubber o Dipping)',25,'Refuerzo para tu uña natural.',3],
-['Builder Gel / Gel de construcción',30,'Construcción y estructura en gel.',13],
-['Polygel',45,'Forma y longitud personalizadas.',0],
-['Sistema acrílico',50,'Extensiones con estilo propio.',8],
-['Dual System en Polygel',50,'Extensiones con moldes duales.',4],
-['Esculpido en acrílico',55,'Diseño y forma esculpida.',10]
+['Esmaltado en gel',30,'Color y brillo para tus uñas naturales.',2],
+['Reforzamiento (Rubber o Dipping)',45,'Incluye técnica Rubber o Dipping para reforzar la uña natural.',3],
+['Builder Gel / Gel de construcción',50,'Construcción y estructura en gel.',13],
+['Polygel',60,'Sistema de extensión hasta el largo N.º 3.',0],
+['Soft Gel',50,'Sistema de extensión Soft Gel hasta el largo N.º 3.',12],
+['Acrílico',60,'Sistema de extensión acrílica hasta el largo N.º 3.',8],
+['Dual System en Polygel',65,'Extensiones con moldes duales hasta el largo N.º 3.',4],
+['Esculpido en acrílico',65,'Diseño y forma esculpida hasta el largo N.º 3.',10]
 ] as const;
 export const contact='https://wa.me/message/YGY2LYC7H43PN1';
 export const book=(text:string)=>'https://wa.me/51907597268?text='+encodeURIComponent('Hola Rusbe Nails, '+text);
